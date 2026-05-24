@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISUPERCHAMP | الرئيسية</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- الإعدادات العامة --- */
+        :root {
+            --primary-blue: #2764c5;
+            --dark-blue: #0f3973;
+            --accent-yellow: #f1c40f;
+            --success-green: #2ecc71;
+            --light-bg: #f5f7fa;
+            --white: #ffffff;
+            --text-dark: #1e272e;
+            --text-gray: #808e9b;
+            --border-color: #e1e8ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- الشريط العلوي --- */
+        .top-bar {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .top-bar span { color: var(--accent-yellow); margin-right: 5px; cursor: pointer; }
+
+        /* --- الترويسة (Header) --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--primary-blue); }
+        .logo span { font-size: 12px; font-weight: 400; display: block; color: var(--text-gray); margin-top: -5px; }
+
+        nav ul { display: flex; gap: 30px; align-items: center; }
+        
+        nav ul li a {
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: 0.3s;
+            color: var(--text-gray);
+        }
+
+        nav ul li a.active {
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background-color: transparent;
+        }
+
+        .cart-btn {
+            background: var(--light-bg);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--dark-blue);
+            cursor: pointer;
+        }
+
+        /* --- البانر الرئيسي (Hero) --- */
+        .hero {
+            background: linear-gradient(135deg, #103b75, #225cba);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 { font-size: 38px; font-weight: 900; margin-bottom: 15px; }
+        .hero p { font-size: 16px; max-width: 700px; margin: 0 auto 30px auto; line-height: 1.8; opacity: 0.9; }
+
+        .hero-buttons { display: flex; justify-content: center; gap: 15px; }
+
+        .btn-yellow {
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-yellow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* --- سلايدر البنرات --- */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            background-color: var(--dark-blue);
+            display: flex;
+        }
+        .hero-slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 0.8s ease-in-out;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            cursor: pointer;
+        }
+        .hero-slide.active { opacity: 1; z-index: 1; }
+        .slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .slider-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.5); 
+            cursor: pointer; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .slider-dot.active { background: var(--accent-yellow); }
+        @media(max-width: 768px) { .hero-slider { height: 250px; } }
+
+        /* --- المميزات (Features) --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px 5%;
+            background: var(--white);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .feature-box i { font-size: 35px; color: var(--primary-blue); margin-bottom: 15px; }
+        .feature-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+        .feature-box p { font-size: 13px; color: var(--text-gray); }
+
+        /* --- قسم العروض (Offers) --- */
+        .offers-section { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 { font-size: 24px; position: relative; padding-bottom: 10px; }
+        .section-title h2::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 50px; height: 3px;
+            background: linear-gradient(to left, var(--dark-blue) 50%, var(--accent-yellow) 50%);
+        }
+
+        .view-all { color: var(--primary-blue); font-weight: 700; font-size: 14px; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* --- كارت المنتج --- */
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .badge {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: #ff6b6b;
+            color: var(--white);
+            padding: 4px 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-icon { font-size: 60px; color: #d1d8e0; margin: 20px 0; }
+        
+        .product-title { font-size: 17px; font-weight: 700; margin-bottom: 20px; color: var(--text-dark); }
+
+        .price-box {
+            border: 1px dashed var(--success-green);
+            color: var(--success-green);
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: rgba(46, 204, 113, 0.05);
+            font-size: 15px;
+        }
+        .price-box del { color: #a4b0be; font-size: 13px; margin-inline-start: 8px; }
+
+        .stock-status { font-size: 13px; font-weight: 700; margin-bottom: 15px; }
+
+        /* تعديل أزرار السلة لتتجاوب مع المخزون */
+        .btn-add {
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            width: 100%;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .btn-add.disabled {
+            background-color: #a4c4f3;
+            color: var(--white);
+            cursor: not-allowed;
+        }
+        .btn-add.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            cursor: pointer;
+        }
+        .btn-add.active:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* --- الأزرار العائمة --- */
+        .floating-whatsapp {
+            position: fixed; bottom: 30px; left: 30px;
+            background: var(--success-green); color: var(--white);
+            width: 55px; height: 55px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 4px 10px rgba(46,204,113,0.4); z-index: 1000;
+            transition: transform 0.2s;
+        }
+        .floating-whatsapp:hover { transform: scale(1.1); }
+        
+        .floating-top {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--primary-blue); color: var(--white);
+            width: 40px; height: 40px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; cursor: pointer; z-index: 1000;
+        }
+
+        /* مؤشر انتهاء العرض */
+        .offer-timer {
+            font-size: 12px; font-weight: 700; color: #ff6b6b; background: rgba(255, 107, 107, 0.1);
+            padding: 5px; border-radius: 4px; margin-bottom: 15px; display: inline-block;
+            border: 1px dashed #ff6b6b;
+        }
+        
+        /* --- الفوتر وسلة المشتريات والإشعارات --- */
+        .site-footer { background: var(--dark-blue); color: var(--white); padding: 50px 5% 20px; margin-top: 50px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { color: var(--accent-yellow); margin-bottom: 20px; font-size: 18px; }
+        .footer-col p, .footer-col ul li a { color: #d1d8e0; font-size: 14px; line-height: 1.8; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--accent-yellow); padding-right: 5px; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #a4b0be; }
+
+        .cart-overlay { position: fixed; top: 0; right: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; opacity: 0; transition: 0.3s; }
+        .cart-overlay.active { display: block; opacity: 1; }
+        .cart-sidebar { position: fixed; top: 0; right: -350px; width: 320px; height: 100%; background: var(--white); z-index: 1000; box-shadow: -2px 0 15px rgba(0,0,0,0.1); transition: 0.4s ease; display: flex; flex-direction: column; }
+        .cart-sidebar.active { right: 0; }
+        .cart-header { padding: 20px; background: var(--light-bg); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        .cart-header h3 { font-size: 18px; color: var(--dark-blue); }
+        .close-cart { background: none; border: none; font-size: 20px; color: var(--text-gray); cursor: pointer; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-color); padding-bottom: 15px; }
+        .cart-item-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; background: var(--light-bg); display:flex; align-items:center; justify-content:center; font-size: 24px; color: var(--text-gray);}
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; }
+        .cart-item-price { font-size: 14px; color: var(--primary-blue); font-weight: 700; }
+        .remove-item { color: #ff6b6b; font-size: 12px; cursor: pointer; border: none; background: none; font-weight: bold; margin-top: 5px;}
+        .cart-footer { padding: 20px; background: var(--light-bg); border-top: 1px solid var(--border-color); }
+        .cart-total { display: flex; justify-content: space-between; font-weight: 900; font-size: 18px; margin-bottom: 15px; color: var(--dark-blue); }
+        .btn-checkout { background: var(--success-green); color: var(--white); width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        .btn-checkout:hover { background: #27ae60; }
+        
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--white); border-right: 4px solid var(--success-green); color: var(--text-dark); padding: 15px 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; animation: slideInLeft 0.3s ease forwards; min-width: 250px; }
+        .toast.error { border-right-color: #ff6b6b; }
+        .toast i { font-size: 18px; margin-inline-start: 10px; }
+        .toast.success i { color: var(--success-green); }
+        .toast.error i { color: #ff6b6b; }
+        @keyframes slideInLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+        /* --- نافذة إتمام الطلب --- */
+        .checkout-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+        .checkout-modal.active { opacity: 1; visibility: visible; }
+        .checkout-modal-content { background: var(--white); width: 100%; max-width: 450px; border-radius: 15px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: 0.3s; }
+        .checkout-modal.active .checkout-modal-content { transform: translateY(0); }
+        .checkout-header { text-align: center; margin-bottom: 25px; }
+        .checkout-header h3 { color: var(--dark-blue); font-size: 22px; margin-bottom: 5px; }
+        .checkout-header p { color: var(--text-gray); font-size: 14px; }
+        .form-group { margin-bottom: 15px; text-align: start; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: var(--text-dark); }
+        .form-control { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; transition: 0.3s; font-family: inherit; }
+        .form-control:focus { border-color: var(--primary-blue); }
+        .checkout-actions { display: flex; gap: 10px; margin-top: 25px; }
+        .btn-confirm { background: var(--success-green); color: var(--white); border: none; padding: 12px; border-radius: 8px; font-weight: 700; flex: 1; cursor: pointer; transition: 0.3s; }
+        .btn-confirm:hover { background: #27ae60; }
+        .btn-cancel { background: var(--light-bg); color: var(--text-dark); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; font-weight: 700; flex: 1; cursor: pointer; transition: 0.3s; }
+        .btn-cancel:hover { background: #e1e8ed; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar" data-i18n="top_bar">
+        🚚 توصيل مجاني للطلبات من 500 د.إ فأكثر! <span>تواصل واتساب</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <!-- تأكد من وضع صورة باسم logo.png في مجلد المشروع -->
+            <img src="logo.png" alt="ISUPERCHAMP Logo" style="max-height: 75px; width: auto;">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="shop.html" data-i18n="nav_shop">المتجر</a></li>
+                <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+            <button class="cart-btn" id="lang-btn" onclick="toggleLang()" style="font-weight:bold; font-size:14px;">EN</button>
+            <button class="cart-btn" onclick="toggleCart()" style="position:relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="hero-slider" class="hero-slider"></section>
+
+    <section class="features">
+        <div class="feature-box">
+            <i class="fa-solid fa-certificate"></i>
+            <h3 data-i18n="feat_1_t">منتجات أصلية 100%</h3>
+            <p data-i18n="feat_1_d">نبيع فقط منتجات من وكلاء معتمدين</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3 data-i18n="feat_2_t">توصيل مجاني</h3>
+            <p data-i18n="feat_2_d">للطلبات من 500 د.إ فأكثر</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3 data-i18n="feat_3_t">دفع آمن</h3>
+            <p data-i18n="feat_3_d">معاملات موثوقة</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <h3 data-i18n="feat_4_t">دعم 24/7</h3>
+            <p data-i18n="feat_4_d">فريقنا جاهز لمساعدتك</p>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <div class="section-title">
+            <h2 data-i18n="offers_title">عروض حصرية</h2>
+            <a href="shop.html" class="view-all" data-i18n="offers_view">عرض الكل <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+
+        <div class="products-grid" id="dynamic-products">
+            </div>
+    </section>
+
+    <!-- سلة المشتريات -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3 data-i18n="cart_title">سلة المشتريات</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-i18n="cart_total">الإجمالي:</span> <span id="cart-total-price">0</span> <span class="currency-text">د.إ</span></div>
+            <button class="btn-checkout" data-i18n="cart_checkout" onclick="processCheckout()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3 data-i18n="footer_title">ISUPERCHAMP</h3>
+                <p data-i18n="footer_desc">وجهتك الأولى للمكملات الغذائية الأصلية 100%. نبني الأبطال.</p>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="footer_links">روابط سريعة</h3>
+                <ul><li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li><li><a href="shop.html" data-i18n="nav_shop">المتجر</a></li><li><a href="about.html" data-i18n="nav_about">من نحن</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h3 data-i18n="footer_contact">تواصل معنا</h3>
+                <p><i class="fa-solid fa-phone"></i> +971 58 516 0285</p>
+                <p><i class="fa-solid fa-envelope"></i> info@isuperchamp.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom"><p data-i18n="footer_rights">جميع الحقوق محفوظة &copy; 2023 ISUPERCHAMP</p></div>
+    </footer>
+
+    <a href="#" class="floating-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+    <div class="floating-top"><i class="fa-solid fa-chevron-up"></i></div>
+
+    <!-- نافذة إتمام الطلب -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-modal-content">
+            <div class="checkout-header">
+                <h3 data-i18n="checkout_title">تأكيد الطلب</h3>
+                <p data-i18n="checkout_desc">يرجى إدخال بياناتك لتوصيل الطلب</p>
+            </div>
+            <form id="checkout-form" onsubmit="submitCheckoutForm(event)">
+                <div class="form-group">
+                    <label data-i18n="lbl_name">الاسم ثلاثي</label>
+                    <input type="text" id="c-name" class="form-control" required placeholder="الاسم الكامل">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_phone">رقم الموبايل للتواصل</label>
+                    <input type="tel" id="c-phone" class="form-control" required placeholder="05xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_address">العنوان تفصيلي</label>
+                    <textarea id="c-address" class="form-control" rows="3" required placeholder="الإمارة، المنطقة، الشارع، رقم البناية"></textarea>
+                </div>
+                <div class="checkout-actions">
+                    <button type="button" class="btn-cancel" onclick="closeCheckoutModal()" data-i18n="btn_cancel">إلغاء</button>
+                    <button type="submit" class="btn-confirm" data-i18n="btn_confirm">تأكيد وإرسال</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const TRANSLATIONS = {
+            ar: {
+                top_bar: "🚚 توصيل مجاني للطلبات من 500 د.إ فأكثر! <span>تواصل واتساب</span>",
+                nav_home: "الرئيسية", nav_shop: "المتجر", nav_about: "من نحن",
+                feat_1_t: "منتجات أصلية 100%", feat_1_d: "نبيع فقط منتجات من وكلاء معتمدين",
+                feat_2_t: "توصيل مجاني", feat_2_d: "للطلبات من 500 د.إ فأكثر",
+                feat_3_t: "دفع آمن", feat_3_d: "معاملات موثوقة",
+                feat_4_t: "دعم 24/7", feat_4_d: "فريقنا جاهز لمساعدتك",
+                offers_title: "عروض حصرية", offers_view: "عرض الكل <i class='fa-solid fa-arrow-left'></i>",
+                cart_title: "سلة المشتريات", cart_total: "الإجمالي:", cart_checkout: "إتمام الطلب",
+                footer_title: "ISUPERCHAMP", footer_desc: "وجهتك الأولى للمكملات الغذائية الأصلية 100%. نبني الأبطال.",
+                footer_links: "روابط سريعة", footer_contact: "تواصل معنا", footer_rights: "جميع الحقوق محفوظة &copy; 2023 ISUPERCHAMP",
+                hero_title: "طريقك للبطولة يبدأ من هنا", hero_desc: "مكملات غذائية ورياضية أصلية 100% — بروتين، فيتامينات، كرياتين وأكثر.",
+                btn_shop: "تسوق الآن <i class='fa-solid fa-arrow-left'></i>", btn_wa: "<i class='fa-brands fa-whatsapp'></i> واتساب",
+                checkout_title: "تأكيد الطلب", checkout_desc: "يرجى إدخال بياناتك لتوصيل الطلب",
+                lbl_name: "الاسم ثلاثي", lbl_phone: "رقم الموبايل للتواصل", lbl_address: "العنوان تفصيلي",
+                btn_cancel: "إلغاء", btn_confirm: "تأكيد وإرسال"
+            },
+            en: {
+                top_bar: "🚚 Free delivery on orders over 500 AED! <span>Contact WhatsApp</span>",
+                nav_home: "Home", nav_shop: "Shop", nav_about: "About Us",
+                feat_1_t: "100% Original", feat_1_d: "Authorized dealers only",
+                feat_2_t: "Free Delivery", feat_2_d: "Orders over 500 AED",
+                feat_3_t: "Secure Payment", feat_3_d: "Reliable transactions",
+                feat_4_t: "24/7 Support", feat_4_d: "Ready to help you",
+                offers_title: "Exclusive Offers", offers_view: "View All <i class='fa-solid fa-arrow-right'></i>",
+                cart_title: "Shopping Cart", cart_total: "Total:", cart_checkout: "Checkout",
+                footer_title: "ISUPERCHAMP", footer_desc: "Your ultimate destination for 100% original supplements. We build champions.",
+                footer_links: "Quick Links", footer_contact: "Contact Us", footer_rights: "All Rights Reserved &copy; 2023 ISUPERCHAMP",
+                hero_title: "Your Path to Championship Starts Here", hero_desc: "100% Original Sports Supplements — Protein, Vitamins, Creatine & more.",
+                btn_shop: "Shop Now <i class='fa-solid fa-arrow-right'></i>", btn_wa: "<i class='fa-brands fa-whatsapp'></i> WhatsApp",
+                checkout_title: "Confirm Order", checkout_desc: "Please enter your details for delivery",
+                lbl_name: "Full Name", lbl_phone: "Contact Phone Number", lbl_address: "Detailed Address",
+                btn_cancel: "Cancel", btn_confirm: "Confirm & Submit"
+            }
+        };
+        const currentLang = localStorage.getItem('isuperchamp_lang') || 'ar';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+        window.toggleLang = function() {
+            localStorage.setItem('isuperchamp_lang', currentLang === 'ar' ? 'en' : 'ar');
+            location.reload();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const langBtn = document.getElementById('lang-btn');
+            if(langBtn) langBtn.innerText = currentLang === 'ar' ? 'EN' : 'عربي';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) el.innerHTML = TRANSLATIONS[currentLang][key];
+            });
+            document.querySelectorAll('.currency-text').forEach(el => el.innerText = currentLang === 'ar' ? 'د.إ' : 'AED');
+
+            const productsContainer = document.getElementById('dynamic-products');
+            
+            // جلب المنتجات من الذاكرة (لو لم يضف الآدمن شيء، سيضع هذه المنتجات الافتراضية)
+            let storeProducts = JSON.parse(localStorage.getItem('isuperchamp_products'));
+            
+            if (!storeProducts || storeProducts.length === 0) {
+                storeProducts = [
+                    { id: 1, name: "BCAA أحماض أمينية", price: 899, oldPrice: 1200, stock: 0, icon: "fa-flask" },
+                    { id: 2, name: "وي بروتين جولد ستاندرد", price: 2999, oldPrice: 3500, stock: 5, icon: "fa-prescription-bottle-medical" },
+                    { id: 3, name: "كرياتين مونوهيدرات", price: 1500, oldPrice: 1800, stock: 0, icon: "fa-capsules" }
+                ];
+                // حفظها في الذاكرة لتكون نقطة البداية
+                localStorage.setItem('isuperchamp_products', JSON.stringify(storeProducts));
+            }
+
+            // --- تهيئة سلايدر البنرات ---
+            const heroSection = document.getElementById('hero-slider');
+            let banners = JSON.parse(localStorage.getItem('isuperchamp_banners')) || [];
+
+            if (banners.length === 0) {
+                // في حالة عدم وجود بنرات في لوحة التحكم، نعرض التصميم الأصلي
+                heroSection.style.height = 'auto';
+                heroSection.innerHTML = `
+                    <div class="hero" style="width:100%; height:100%;">
+                        <h1>${TRANSLATIONS[currentLang].hero_title}</h1>
+                        <p>${TRANSLATIONS[currentLang].hero_desc}</p>
+                        <div class="hero-buttons">
+                            <a href="shop.html" class="btn-yellow">${TRANSLATIONS[currentLang].btn_shop}</a>
+                            <a href="#" class="btn-outline">${TRANSLATIONS[currentLang].btn_wa}</a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                let slidesHTML = '';
+                let dotsHTML = '<div class="slider-dots">';
+                banners.forEach((b, i) => {
+                    const activeClass = i === 0 ? 'active' : '';
+                    const linkAttr = b.link ? `onclick="window.location.href='${b.link}'"` : '';
+                    slidesHTML += `<div class="hero-slide ${activeClass}" style="background-image: url('${b.image}')" ${linkAttr}></div>`;
+                    dotsHTML += `<div class="slider-dot ${activeClass}" onclick="goToSlide(${i})"></div>`;
+                });
+                dotsHTML += '</div>';
+                heroSection.innerHTML = slidesHTML + dotsHTML;
+
+                let currentSlide = 0;
+                const slides = heroSection.querySelectorAll('.hero-slide');
+                const dots = heroSection.querySelectorAll('.slider-dot');
+
+                window.goToSlide = function(n) {
+                    slides[currentSlide].classList.remove('active');
+                    if(dots[currentSlide]) dots[currentSlide].classList.remove('active');
+                    currentSlide = n;
+                    slides[currentSlide].classList.add('active');
+                    if(dots[currentSlide]) dots[currentSlide].classList.add('active');
+                };
+                if (slides.length > 1) setInterval(() => goToSlide((currentSlide + 1) % slides.length), 4000);
+            }
+
+            // 1. تنظيف العروض المنتهية برمجياً (تحديث تلقائي)
+            let needsSave = false;
+            const today = new Date().toISOString().split('T')[0];
+            
+            storeProducts.forEach(product => {
+                if (product.oldPrice && product.offerEndDate && product.offerEndDate < today) {
+                    product.price = product.oldPrice; // إرجاع السعر الأصلي
+                    delete product.oldPrice;
+                    delete product.offerEndDate;
+                    needsSave = true;
+                }
+            });
+            if (needsSave) { localStorage.setItem('isuperchamp_products', JSON.stringify(storeProducts)); }
+
+            // 2. تصفية المنتجات لجلب العروض الفعالة فقط
+            const offersProducts = storeProducts.filter(p => p.oldPrice);
+
+            productsContainer.innerHTML = ''; // تفريغ الحاوية
+            
+            if (offersProducts.length === 0) {
+                productsContainer.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-gray); padding: 40px;">${currentLang === 'ar' ? 'لا توجد عروض متاحة في الوقت الحالي. ترقبوا عروضنا القادمة!' : 'No offers available currently. Stay tuned!'}</p>`;
+            } else {
+            
+            offersProducts.forEach(product => {
+                // التحقق من المخزون
+                const isOutOfStock = product.stock <= 0;
+                const stockColor = isOutOfStock ? '#ff6b6b' : '#2ecc71';
+                const stockText = isOutOfStock ? 'نفذ من المخزون' : 'متوفر بالمخزون';
+                const btnClass = isOutOfStock ? 'btn-add disabled' : 'btn-add active';
+                const btnState = isOutOfStock ? 'disabled' : `onclick="addToCart(${product.id})"`;
+                
+                // التحقق من وجود خصم
+                const badgeHTML = product.oldPrice ? `<span class="badge">عرض</span>` : '';
+                const oldPriceHTML = product.oldPrice ? `<del>${product.oldPrice} د.إ</del>` : '';
+                const timerHTML = product.offerEndDate ? `<div class="offer-timer"><i class="fa-regular fa-clock"></i> ينتهي العرض في: ${product.offerEndDate}</div>` : '';
+                
+                // تحديد صورة أو أيقونة
+                const imageOrIcon = product.image && !product.image.includes('No+Image') 
+                    ? `<img src="${product.image}" alt="${product.name}" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:15px;">` 
+                    : `<i class="fa-solid ${product.icon || 'fa-box'} product-icon"></i>`;
+
+                // إنشاء كارت المنتج بناءً على البيانات
+                const card = `
+                    <div class="product-card">
+                        ${badgeHTML}
+                        ${imageOrIcon}
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="price-box">
+                            ${oldPriceHTML} ${product.price} ${currency}
+                        </div>
+                        ${timerHTML}
+                        <p class="stock-status" style="color: ${stockColor}">${stockText}</p>
+                        <button class="${btnClass}" ${btnState}>${btnAddText}</button>
+                    </div>
+                `;
+                
+                productsContainer.innerHTML += card;
+            });
+            }
+
+            // تحديث حالة السلة عند التحميل
+            updateCartIcon();
+        });
+
+        // --- دوال السلة والإشعارات ---
+        let cart = JSON.parse(localStorage.getItem('isuperchamp_cart')) || [];
+
+        window.toggleCart = function() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+            document.getElementById('cart-overlay').classList.toggle('active');
+            renderCart();
+        };
+
+        window.addToCart = function(productId) {
+            let products = JSON.parse(localStorage.getItem('isuperchamp_products')) || [];
+            let product = products.find(p => p.id === productId);
+            
+            if (product && product.stock > 0) {
+                let existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    if (existingItem.qty < product.stock) {
+                        existingItem.qty += 1;
+                    } else {
+                        showToast(currentLang==='ar'?'عذراً، وصلت للحد الأقصى من المخزون!':'Max stock reached!', 'error'); return;
+                    }
+                } else {
+                    cart.push({ ...product, qty: 1 });
+                }
+                localStorage.setItem('isuperchamp_cart', JSON.stringify(cart));
+                showToast(currentLang==='ar'?'تمت إضافة المنتج للسلة!':'Product added to cart!', 'success');
+                renderCart(); updateCartIcon();
+            } else {
+                showToast(currentLang==='ar'?'المنتج غير متوفر!':'Out of stock!', 'error');
+            }
+        };
+
+        window.removeFromCart = function(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('isuperchamp_cart', JSON.stringify(cart));
+            renderCart(); updateCartIcon();
+        };
+
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = cart.length === 0 ? `<p style="text-align:center; color:gray; margin-top:20px;">${currentLang==='ar'?'السلة فارغة':'Cart is empty'}</p>` : '';
+            let total = 0;
+            const currency = currentLang==='ar'?'د.إ':'AED';
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                const img = item.image && !item.image.includes('No+Image') ? `<img src="${item.image}" class="cart-item-img">` : `<div class="cart-item-img"><i class="fa-solid ${item.icon || 'fa-box'}"></i></div>`;
+                cartItems.innerHTML += `<div class="cart-item">${img}<div class="cart-item-details"><h4 class="cart-item-title">${item.name}</h4><div class="cart-item-price">${item.price} ${currency} x ${item.qty}</div><button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash"></i> ${currentLang==='ar'?'حذف':'Delete'}</button></div></div>`;
+            });
+            document.getElementById('cart-total-price').innerText = total.toLocaleString();
+        }
+
+        window.processCheckout = function() {
+            if(cart.length === 0) {
+                showToast(currentLang==='ar'?'السلة فارغة!':'Cart is empty!', 'error');
+                return;
+            }
+            toggleCart(); // إغلاق السلة الجانبية
+            document.getElementById('checkout-modal').classList.add('active'); // فتح النافذة
+        };
+
+        window.closeCheckoutModal = function() { document.getElementById('checkout-modal').classList.remove('active'); };
+
+        window.submitCheckoutForm = function(e) {
+            e.preventDefault();
+            let customerName = document.getElementById('c-name').value.trim();
+            let customerPhone = document.getElementById('c-phone').value.trim();
+            let customerAddress = document.getElementById('c-address').value.trim();
+            
+            let products = JSON.parse(localStorage.getItem('isuperchamp_products')) || [];
+            let stockError = false;
+            
+            // التحقق من توافر المخزون وخصمه
+            cart.forEach(item => {
+                let p = products.find(prod => prod.id === item.id);
+                if(!p || p.stock < item.qty) stockError = true;
+            });
+            if(stockError) {
+                showToast(currentLang==='ar'?'عذراً، بعض المنتجات نفذت من المخزون!':'Some items are out of stock!', 'error'); 
+                closeCheckoutModal();
+                return;
+            }
+            cart.forEach(item => { let p = products.find(prod => prod.id === item.id); if(p) { p.stock -= item.qty; p.sold = (p.sold || 0) + item.qty; } });
+            localStorage.setItem('isuperchamp_products', JSON.stringify(products));
+
+            // تسجيل الطلب للوحة التحكم
+            let orders = JSON.parse(localStorage.getItem('isuperchamp_orders')) || [];
+            let total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            orders.push({ id: Math.floor(Math.random() * 1000000), customer: customerName, phone: customerPhone, address: customerAddress, items: cart, total: total, date: new Date().toLocaleDateString('en-GB'), status: 'قيد الانتظار' });
+            localStorage.setItem('isuperchamp_orders', JSON.stringify(orders));
+            
+            // تفريغ السلة
+            cart = []; localStorage.setItem('isuperchamp_cart', JSON.stringify(cart));
+            renderCart(); updateCartIcon(); 
+            closeCheckoutModal();
+            document.getElementById('checkout-form').reset();
+            showToast(currentLang==='ar'?'تم إرسال طلبك بنجاح!':'Order placed successfully!', 'success');
+            
+            setTimeout(() => location.reload(), 2000); // تحديث الصفحة لتعديل المخزون
+        };
+
+        function updateCartIcon() {
+            const btn = document.querySelector('.cart-btn');
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            let badge = btn.querySelector('.cart-badge');
+            if (!badge && count > 0) { btn.innerHTML += `<span class="cart-badge" style="position:absolute; top:-5px; right:-5px; background:var(--accent-yellow); color:var(--dark-blue); font-size:11px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">${count}</span>`; } 
+            else if (badge && count > 0) { badge.innerText = count; } 
+            else if (badge && count === 0) { badge.remove(); }
+        }
+
+        window.showToast = function(msg, type = 'success') {
+            let c = document.getElementById('toast-container') || (function(){ let el = document.createElement('div'); el.id = 'toast-container'; el.className = 'toast-container'; document.body.appendChild(el); return el;})();
+            let t = document.createElement('div'); t.className = `toast ${type}`; t.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> ${msg}`;
+            c.appendChild(t); setTimeout(() => { t.style.animation = 'fadeOut 0.3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3000);
+        };
+    </script>
+</body>
+</html>
